@@ -1,0 +1,40 @@
+body {
+  font-family: "Cairo", sans-serif;
+  background: linear-gradient(to bottom right, #e3f2fd, #fff);
+  margin: 0;
+  text-align: center;
+  color: #333;
+}
+
+header {
+  background-color: #2196f3;
+  color: white;
+  padding: 1.5rem;
+  font-size: 1.8rem;
+  border-bottom-left-radius: 50px;
+  border-bottom-right-radius: 50px;
+}
+
+.aspects {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 40px;
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  padding: 30px 40px;
+  width: 200px;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.card:hover {
+  background: #bbdefb;
+  transform: scale(1.05);
+}

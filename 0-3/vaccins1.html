@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>اللقاحات - الجانب الصحي</title>
+  <style>
+    
+    :root{
+      --bg1: #f3f9ff;
+      --Accent: #1976d2;
+      --Accent-dark: #0b57a4;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --success: #2e7d32;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(180deg,var(--bg1),#fff);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    header{
+      background: linear-gradient(90deg,var(--Accent),var(--Accent-dark));
+      color:white;
+      padding:18px 16px;
+      text-align:center;
+      border-bottom-left-radius:48px;
+      border-bottom-right-radius:48px;
+      box-shadow: 0 8px 20px rgba(25,118,210,0.18);
+    }
+    header h1{margin:0;font-size:1.6rem}
+
+    .wrap{
+      max-width:1100px;
+      margin:28px auto;
+      padding:0 16px;
+    }
+
+    /* Timeline */
+    .timeline-card{
+      background:var(--card);
+      border-radius:18px;
+      padding:18px;
+      box-shadow:0 10px 30px rgba(15,23,42,0.06);
+      margin-bottom:22px;
+    }
+
+    .timeline{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:18px 10px;
+      overflow:auto;
+    }
+
+    .node{
+      min-width:110px;
+      text-align:center;
+      cursor:pointer;
+      padding:12px;
+      border-radius:12px;
+      transition:transform .25s, box-shadow .25s;
+      background:linear-gradient(180deg,#f9fbff,#ffffff);
+      border:1px solid rgba(25,118,210,0.06);
+      flex:0 0 auto;
+    }
+    .node:hover{ transform: translateY(-6px); box-shadow:0 10px 24px rgba(25,118,210,0.08) }
+    .node.active{
+      background:linear-gradient(180deg,var(--Accent),var(--Accent-dark));
+      color:white;
+      box-shadow:0 14px 28px rgba(25,118,210,0.18);
+      transform: translateY(-8px);
+    }
+    .node small{ display:block; color:var(--muted); font-size:0.82rem; margin-top:6px }
+
+    /* progress bar */
+    .progress-wrap{ margin-top:14px; display:flex; gap:12px; align-items:center; flex-wrap:wrap }
+    .bar{
+      flex:1 1 auto;
+      height:14px;
+      background:linear-gradient(90deg,#e6f0ff,#fff);
+      border-radius:999px;
+      overflow:hidden;
+      border:1px solid rgba(15,23,42,0.04);
+    }
+    .bar-fill{
+      width:0%;
+      height:100%;
+      background: linear-gradient(90deg,#66bb6a,#2e7d32);
+      transition: width 900ms cubic-bezier(.2,.9,.3,1);
+    }
+    .progress-label{ min-width:120px; text-align:center; font-weight:600; color:var(--muted) }
+
+    /* detail area */
+    .detail{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:18px;
+      margin-top:18px;
+    }
+
+    .detail-left{
+      background:linear-gradient(180deg,#ffffff,#fbfeff);
+      padding:18px;
+      border-radius:14px;
+      box-shadow:0 8px 22px rgba(15,23,42,0.04);
+    }
+
+    .detail-left h2{ margin:6px 0 10px; color:var(--Accent-dark) }
+    .detail-left p{ color:#24313b; line-height:1.7; text-align:justify }
+
+    .vaccine-list{ margin-top:12px; display:flex; flex-direction:column; gap:10px }
+    .v-item{
+      display:flex; gap:12px; align-items:flex-start;
+      background:#f8fdff; padding:12px; border-radius:12px;
+      border:1px solid rgba(25,118,210,0.04);
+    }
+    .v-item img{ width:82px; height:60px; border-radius:8px; object-fit:cover; flex-shrink:0 }
+    .v-meta h4{ margin:0 0 6px; font-size:1rem; color:#073b4c }
+    .v-meta small{ color:var(--muted) }
+
+    /* right column: stats & timeline info */
+    .detail-right{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .card{
+      background:var(--card);
+      padding:14px;
+      border-radius:12px;
+      box-shadow:0 8px 20px rgba(15,23,42,0.04);
+    }
+
+    .stat-title{ font-weight:700; color:var(--Accent-dark); margin-bottom:10px }
+    canvas{ width:100%; height:200px; display:block }
+
+    /* small controls */
+    .controls{ display:flex; gap:10px; justify-content:space-between; align-items:center; margin-top:12px; flex-wrap:wrap }
+    .btn{ background:var(--Accent); color:white; padding:8px 14px; border-radius:999px; border:none; cursor:pointer; box-shadow:0 8px 20px rgba(25,118,210,0.12) }
+    .btn.ghost{ background:transparent; color:var(--Accent); border:1px solid rgba(25,118,210,0.12) }
+
+    .legend{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:8px }
+    .legend span{ display:inline-flex; gap:8px; align-items:center; font-size:.92rem; color:var(--muted) }
+    .dot{ width:12px; height:12px; border-radius:3px; display:inline-block }
+
+    /* responsive */
+    @media (max-width:920px){
+      .detail{ grid-template-columns: 1fr; }
+      .detail-right{ order:2 }
+      .detail-left{ order:1 }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>💉 اللقاحات — جدول زمني تفاعلي (0 → 6 → 12 → 24 → 36 شهر)</h1>
+</header>
+
+<div class="wrap">
+
+  <div class="timeline-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div style="font-weight:700;color:#083358">اختر العمر لعرض اللقاحات والتفاصيل</div>
+      <div class="controls">
+        <button class="btn ghost" onclick="showAll()">إظهار كل اللقاحات</button>
+        <button class="btn" onclick="resetSelection()">إعادة تعيين</button>
+      </div>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <!-- nodes injected by JS -->
+    </div>
+
+    <div class="progress-wrap">
+      <div class="bar" aria-hidden="true">
+        <div class="bar-fill" id="barFill"></div>
+      </div>
+      <div class="progress-label" id="progressLabel">0%</div>
+    </div>
+
+  </div>
+
+  <div class="detail">
+    <div class="detail-left">
+      <h2 id="detailTitle">معلومات عن اللقاحات</h2>
+      <p id="detailText">
+        اختر أحد الأعمار أعلاه (0، 6، 12، 24، 36 شهر) لعرض اللقاحات الموصى بها مع وصف موجز ونصائح.
+      </p>
+
+      <div class="vaccine-list" id="vaccineList">
+        <!-- vaccine items injected by JS -->
+      </div>
+
+    </div>
+
+
+      <div class="card">
+        <div class="stat-title">نصائح سريعة</div>
+        <ul style="margin:0;padding-left:1rem;text-align:right;color:#264653;line-height:1.7">
+          <li>احفظ دفتر التطعيم واحتفظ بنسخة رقمية.</li>
+          <li>اتباع مواعيد التطعيم مهم لمنع الأمراض الشديدة.</li>
+          <li>استشر الطبيب عند ظهور رد فعل نادر بعد التطعيم.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+</div>
+
+<script>
+  /* بيانات اللقاحات — يمكن تعديل النصوص/الصور حسب مصادر موثوقة محلية */
+  const timelineData = [
+    {
+      ageLabel: "0 شهر",
+      agePercent: 0,
+      title: "ولادة — جرعات البدء",
+      text: "في الولادة يتم إعطاء بعض اللقاحات الأساسية مثل لقاح التهاب الكبد B (الجرعة الأولى) وجرعات أخرى حسب البلد وبرنامج الصحة المحلي.",
+      vaccines: [
+        { name: "لقاح التهاب الكبد B (HBV) - الجرعة الأولى", desc: "يُعطى عادة بعد الولادة مباشرة أو خلال أول 24 ساعة.", img: "https://img.freepik.com/free-photo/doctor-holding-syringe-near-baby_23-2149738762.jpg" },
+        { name: "لقاح السعال الديكي/الكزاز/الخناق (DTP) - بداية", desc: "قد تبدأ جرعات هذا المزيج حسب جدول البلد.", img: "https://img.freepik.com/free-photo/pediatrician-with-vaccines_23-2148744916.jpg" }
+      ],
+      coverage: { percent: 70, importance: 90 }
+    },
+    {
+      ageLabel: "6 أشهر",
+      agePercent: 25,
+      title: "6 أشهر — تكملة الجرعات",
+      text: "في عمر 6 أشهر تُعطى جرعات متابعة للعديد من اللقاحات لضمان بناء المناعة، بما في ذلك جرعات إضافية لـDTP ولقاحات أخرى.",
+      vaccines: [
+        { name: "الجرعة الثانية/الثالثة من DTP", desc: "تكملة سلسلة الجرعات لوقاية أفضل.", img: "https://img.freepik.com/free-photo/healthcare-concept_53876-137428.jpg" },
+        { name: "الإنفلونزا الموسمية (حسب الحالة)", desc: "يوصى بها سنويًا لبعض الأطفال.", img: "https://img.freepik.com/free-photo/doctor-giving-vaccine-child_53876-133591.jpg" }
+      ],
+      coverage: { percent: 78, importance: 85 }
+    },
+    {
+      ageLabel: "12 شهر",
+      agePercent: 55,
+      title: "12 شهر — جرعات مهمة",
+      text: "في السنة الأولى عادةً تُعطى لقاحات مهمة مثل الحصبة والحصبة الألمانية والنكاف (MMR) وغيرها.",
+      vaccines: [
+        { name: "لقاح الحصبة/النكاف/الحصبة الألمانية (MMR)", desc: "يُعطى عادةً حول نهاية السنة الأولى.", img: "https://img.freepik.com/free-photo/doctor-running-medical-test_23-2148740546.jpg" },
+        { name: "لقاح الحمى الشوكية/التيفوئيد (حسب البلد)", desc: "حسب الجدول الوطني.", img: "https://img.freepik.com/free-photo/doctor-holding-vaccine_53876-137427.jpg" }
+      ],
+      coverage: { percent: 82, importance: 88 }
+    },
+    {
+      ageLabel: "24 شهر",
+      agePercent: 80,
+      title: "24 شهر — تعزيز المناعة",
+      text: "في هذه المرحلة تُعطى جرعات تعزيزية وبعض اللقاحات الأخرى أو تكملة لسلاسل التطعيم.",
+      vaccines: [
+        { name: "معززات DTP/Polio", desc: "تقوية الحماية ضد الدفتريا والتيتانوس والسعال الديكي وشلل الأطفال.", img: "https://img.freepik.com/free-photo/child-getting-vaccine_53876-133592.jpg" }
+      ],
+      coverage: { percent: 88, importance: 80 }
+    },
+    {
+      ageLabel: "36 شهر",
+      agePercent: 100,
+      title: "36 شهر — مراجعة عامة",
+      text: "مراجعة سجلات التطعيم وإعطاء أي جرعات ناقصة لضمان حماية كاملة قبل سن الروضة.",
+      vaccines: [
+        { name: "مراجعة كاملة وجرعات ناقصة", desc: "التأكد من إتمام كل اللقاحات المطلوبة.", img: "https://img.freepik.com/free-photo/medical-concept_53876-134245.jpg" }
+      ],
+      coverage: { percent: 92, importance: 75 }
+    }
+  ];
+
+  const timelineEl = document.getElementById('timeline');
+  const barFill = document.getElementById('barFill');
+  const progressLabel = document.getElementById('progressLabel');
+  const detailTitle = document.getElementById('detailTitle');
+  const detailText = document.getElementById('detailText');
+  const vaccineList = document.getElementById('vaccineList');
+
+  let activeIndex = null;
+
+  // إنشاء نقاط الجدول الزمني
+  function renderTimeline() {
+    timelineEl.innerHTML = '';
+    timelineData.forEach((d, i) => {
+      const node = document.createElement('div');
+      node.className = 'node';
+      node.dataset.index = i;
+      node.innerHTML = `<div style="font-weight:700">${d.ageLabel}</div><small>${d.title}</small>`;
+      node.addEventListener('click', () => selectNode(i));
+      timelineEl.appendChild(node);
+    });
+  }
+
+  // تحديد node وتحديث التفاصيل + شريط التقدم (مع انيميشن)
+  function selectNode(i) {
+    activeIndex = i;
+    const nodes = document.querySelectorAll('.node');
+    nodes.forEach(n => n.classList.remove('active'));
+    nodes[i].classList.add('active');
+
+    const data = timelineData[i];
+    detailTitle.textContent = data.title + " — " + data.ageLabel;
+    detailText.textContent = data.text;
+
+    // قائمة اللقاحات
+    vaccineList.innerHTML = '';
+    data.vaccines.forEach(v => {
+      const item = document.createElement('div');
+      item.className = 'v-item';
+      item.innerHTML = `
+        <img src="${v.img}" alt="${v.name}" />
+        <div class="v-meta">
+          <h4>${v.name}</h4>
+          <small>${v.desc}</small>
+        </div>
+      `;
+      vaccineList.appendChild(item);
+    });
+
+    // تحديث شريط التقدم إلى agePercent (محاكاة التقدم)
+    const target = data.agePercent;
+    animateProgressTo(target);
+    // تحديث الرسم البياني (قيمة افتراضية مرتبطة بالمؤشر)
+    updateChartWith(data.coverage.percent);
+  }
+
+  function animateProgressTo(targetPercent) {
+    // نعطي انطباع أن 100% = اكتمال (36 شهر ~ 100)
+    // التحويل إلى نسبة عرض للبار
+    barFill.style.width = targetPercent + '%';
+    progressLabel.textContent = targetPercent + '%';
+  }
+
+  // زر إظهار كل اللقاحات
+  function showAll() {
+    // نجمع كل اللقاحات ونعرضها
+    detailTitle.textContent = "جميع اللقاحات الموصى بها";
+    detailText.textContent = "قائمة مجمعة لجميع الجرعات عبر الجدول الزمني. راجع دائمًا السجل المحلي وبرنامج وزارة الصحة.";
+    vaccineList.innerHTML = '';
+
+    timelineData.forEach(d => {
+      d.vaccines.forEach(v => {
+        const item = document.createElement('div');
+        item.className = 'v-item';
+        item.innerHTML = `
+          <img src="${v.img}" alt="${v.name}" />
+          <div class="v-meta">
+            <h4>${v.name} <small style="color:var(--muted)">• ${d.ageLabel}</small></h4>
+            <small>${v.desc}</small>
+          </div>
+        `;
+        vaccineList.appendChild(item);
+      });
+    });
+
+    animateProgressTo(100);
+    updateChartWith(85);
+    // إزالة التمييز عن العقد
+    document.querySelectorAll('.node').forEach(n => n.classList.remove('active'));
+  }
+
+  function resetSelection() {
+    activeIndex = null;
+    detailTitle.textContent = "معلومات عن اللقاحات";
+    detailText.textContent = "اختر أحد الأعمار أعلاه (0، 6، 12، 24، 36 شهر) لعرض تفاصيل اللقاحات الموصى بها.";
+    vaccineList.innerHTML = '';
+    animateProgressTo(0);
+    updateChartWith(0);
+    document.querySelectorAll('.node').forEach(n => n.classList.remove('active'));
+  }
+
+  // Initial render
+  renderTimeline();
+  resetSelection();
+
+// -------------------------------------
+  const canvas = document.getElementById('statChart');
+  const ctx = canvas.getContext('2d');
+
+  // نستخدم دالة لتحديث الرسم بالقيم الحالية
+  function updateChartWith(valuePercent) {
+    // بيانات افتراضية لبعض اللقاحات ونسبة التغطية (قد تُربط بقاعدة لاحقاً)
+    const labels = ['HBV','DTP','MMR','Polio','Flu'];
+    // نبني مصفوفة نسب بتعديل بسيط اعتمادًا على القيمة المعطاة
+    const base = [valuePercent, Math.min(95, valuePercent + 8), Math.min(98, valuePercent + 12), Math.min(93, valuePercent + 5), Math.min(85, valuePercent - 5)];
+    drawBarChart(labels, base);
+  }
+
+  function drawBarChart(labels, values) {
+    // تنظيف الرسم
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    // إعدادات
+    const w = canvas.width;
+    const h = canvas.height;
+    const padding = 28;
+    const barGap = 16;
+    const columns = labels.length;
+    const availableWidth = w - padding * 2;
+    const barWidth = (availableWidth - (columns - 1) * barGap) / columns;
+    // رسم محاور (خفيفة)
+    ctx.fillStyle = '#f7fbff';
+    ctx.fillRect(padding, padding/2, w - padding*2, h - padding);
+
+    // أعلى قيمة مرجعية 100
+    const maxVal = 100;
+
+    // رسم كل شريط
+    labels.forEach((lab, i) => {
+      const val = values[i];
+      const x = padding + i * (barWidth + barGap);
+      const barHeight = ((h - padding*2) * (val / maxVal));
+      const y = h - padding - barHeight;
+
+      // لون الشريط (تدرج)
+      const grad = ctx.createLinearGradient(x, y, x, y + barHeight);
+      grad.addColorStop(0, '#66bb6a');
+      grad.addColorStop(1, '#2e7d32');
+
+      ctx.fillStyle = grad;
+      // نرسم مستطيلاً مع زوايا دائرية مبسطة
+      roundRect(ctx, x, y, barWidth, barHeight, 6, true, false);
+
+      // قيمة فوق الشريط
+      ctx.fillStyle = '#073b4c';
+      ctx.font = '14px Cairo, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(val + '%', x + barWidth/2, y - 8);
+
+      // تسمية أسفل الشريط
+      ctx.fillStyle = '#264653';
+      ctx.font = '13px Cairo, sans-serif';
+      ctx.fillText(lab, x + barWidth/2, h - padding + 18);
+    });
+
+    // عناوين جانبية بسيطة
+    ctx.fillStyle = '#264653';
+    ctx.font = '12px Cairo, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('نسبة التغطية التقديرية (%)', padding, 14);
+  }
+
+  // دالة مساعدة لرسم مستطيل بزوايا دائرية
+  function roundRect(ctx, x, y, w, h, r, fill, stroke) {
+    if (typeof stroke == 'undefined') stroke = true;
+    if (typeof r === 'undefined') r = 5;
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+    if (fill) ctx.fill();
+    if (stroke) ctx.stroke();
+  }
+
+  function resizeCanvas() {
+    
+    const DPR = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * DPR;
+    canvas.height = rect.height * DPR;
+    ctx.scale(DPR, DPR);
+    // إعادة الرسم لعرض مبدئي
+    updateChartWith(0);
+  }
+  window.addEventListener('load', resizeCanvas);
+  window.addEventListener('resize', () => {
+    // نفذ إعادة تهيئة بسيطة بعد تغيير الحجم
+ 
+    const DPR = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * DPR;
+    canvas.height = rect.height * DPR;
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.scale(DPR, DPR);
+    updateChartWith(activeIndex !== null ? timelineData[activeIndex].coverage.percent : 0);
+  });
+
+  // تسهيل التنقل عبر لوحة المفاتيح (يسمح بالمفاتيح ← →)
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      const nodes = document.querySelectorAll('.node');
+      if (!nodes.length) return;
+      if (activeIndex === null) {
+        selectNode(0);
+        return;
+      }
+      if (e.key === 'ArrowRight' && activeIndex < timelineData.length - 1) selectNode(activeIndex + 1);
+      if (e.key === 'ArrowLeft' && activeIndex > 0) selectNode(activeIndex - 1);
+    }
+  });
+
+  // تهيئة إمكانية اللمس: سحب بسيط للتنقل في الخط الزمني
+  let startX = null;
+  timelineEl.addEventListener('touchstart', (ev) => { startX = ev.touches[0].clientX; });
+  timelineEl.addEventListener('touchend', (ev) => {
+    if (startX === null) return;
+    const endX = ev.changedTouches[0].clientX;
+    const dx = endX - startX;
+    if (Math.abs(dx) > 40) {
+      if (dx < 0 && activeIndex < timelineData.length -1) selectNode((activeIndex===null?0:activeIndex+1));
+      if (dx > 0 && activeIndex > 0) selectNode(activeIndex-1);
+    }
+    startX = null;
+  });
+
+  window.addEventListener('load', () => {
+    // نختار 12 شهر كمثال أولي (index 2)
+    selectNode(2);
+  });
+
+</script>
+
+</body>
+</html>

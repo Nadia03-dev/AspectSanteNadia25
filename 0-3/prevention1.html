@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الوقاية من الأمراض - الجانب الصحي</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: "Cairo", sans-serif;
+      background: linear-gradient(to bottom right, #e3f2fd, #ffffff);
+      margin: 0;
+      text-align: center;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      background-color: #0288d1;
+      color: white;
+      padding: 1.5rem;
+      font-size: 1.8rem;
+      border-bottom-left-radius: 50px;
+      border-bottom-right-radius: 50px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .intro {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .intro img {
+      width: 100%;
+      max-height: 320px;
+      border-radius: 20px;
+      object-fit: cover;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      animation: zoomIn 1.5s ease-in-out;
+    }
+
+    h2 {
+      color: #01579b;
+      margin-bottom: 15px;
+    }
+
+    p {
+      text-align: justify;
+      font-size: 1.1rem;
+      color: #444;
+      line-height: 1.8;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin: 40px 0;
+      animation: fadeInUp 1.5s ease-in-out;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      width: 240px;
+      padding: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: transform 0.4s, background 0.3s;
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      background: #bbdefb;
+    }
+
+    .card h3 {
+      color: #01579b;
+      margin-bottom: 10px;
+    }
+
+    .quiz {
+      background: #e1f5fe;
+      border-radius: 20px;
+      max-width: 700px;
+      margin: 50px auto;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      text-align: right;
+      animation: fadeInUp 1.5s ease-in-out;
+    }
+
+    .quiz h3 {
+      text-align: center;
+      color: #0277bd;
+    }
+
+    .question {
+      margin: 20px 0;
+    }
+
+    .question p {
+      font-weight: bold;
+    }
+
+    label {
+      display: block;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+
+    input[type="radio"] {
+      margin-left: 10px;
+    }
+
+    .quiz button {
+      background: #0288d1;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 10px 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: background 0.3s;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .quiz button:hover {
+      background: #01579b;
+    }
+
+    .result {
+      text-align: center;
+      font-size: 1.2rem;
+      color: #0277bd;
+      margin-top: 20px;
+    }
+
+    .back-btn {
+      background: #0277bd;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 10px 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 40px 0;
+      transition: background 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #004d73;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🩺 الوقاية من الأمراض</h1>
+  </header>
+
+  <section class="intro">
+
+    <h2>لماذا الوقاية مهمة؟</h2>
+    <p>
+      الوقاية من الأمراض تحمي صحة الطفل وتمنع انتشار العدوى داخل الأسرة والمجتمع. 
+      من خلال تعليم الطفل العادات الصحية، مثل غسل اليدين وارتداء الكمامة عند الحاجة، 
+      يمكننا الحفاظ على بيئة آمنة ونظيفة لجميع الأطفال.
+    </p>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <img  src="..\images\BEBEMAIN.jpg"  alt="غسل اليدين">
+      <h3>غسل اليدين</h3>
+      <p>يجب غسل اليدين قبل الأكل وبعد اللعب أو استخدام الحمام.</p>
+    </div>
+
+    <div class="card">
+      <img " src="..\images\BEBEDORS.jpg" alt="النوم الكافي">
+      <h3>النوم الكافي</h3>
+      <p>النوم يساعد الجسم على مقاومة الأمراض وتقوية المناعة.</p>
+    </div>
+
+    <div class="card">
+      <img src="..\images\BEBE.jpg"  alt="الغذاء الصحي">
+      <h3>الغذاء الصحي</h3>
+      <p>تناول الخضروات والفواكه يحافظ على صحة الطفل.</p>
+    </div>
+
+    <div class="card">
+      <img  src="..\images\BEBEHOS.jpg"  alt="التطعيمات">
+      <h3>التطعيمات</h3>
+      <p>التطعيمات تحمي الطفل من الأمراض المعدية والخطيرة.</p>
+    </div>
+  </section>
+
+  <section class="quiz">
+    <h3>🧠 اختبار سريع حول الوقاية</h3>
+
+    <div class="question">
+      <p>1️⃣ متى يجب غسل اليدين؟</p>
+      <label><input type="radio" name="q1" value="0"> فقط بعد اللعب</label>
+      <label><input type="radio" name="q1" value="1"> قبل الأكل وبعد اللعب</label>
+      <label><input type="radio" name="q1" value="0"> في الصباح فقط</label>
+    </div>
+
+    <div class="question">
+      <p>2️⃣ ما هو أفضل غذاء لتقوية المناعة؟</p>
+      <label><input type="radio" name="q2" value="1"> الفواكه والخضروات</label>
+      <label><input type="radio" name="q2" value="0"> الحلوى والمشروبات الغازية</label>
+      <label><input type="radio" name="q2" value="0"> البطاطا المقلية فقط</label>
+    </div>
+
+    <div class="question">
+      <p>3️⃣ لماذا نأخذ اللقاحات؟</p>
+      <label><input type="radio" name="q3" value="1"> لحماية الطفل من الأمراض</label>
+      <label><input type="radio" name="q3" value="0"> لتزيين بطاقة الصحة</label>
+      <label><input type="radio" name="q3" value="0"> لأنها عادة فقط</label>
+    </div>
+
+    <button onclick="checkQuiz()">تحقق من الإجابات ✅</button>
+    <div class="result" id="result"></div>
+  </section>
+
+  <button class="back-btn" onclick="goBack()">⬅️ رجوع </button>
+
+  <script>
+    function checkQuiz() {
+      let score = 0;
+      const answers = document.querySelectorAll('input[type="radio"]:checked');
+      answers.forEach(a => score += parseInt(a.value));
+      const result = document.getElementById("result");
+      
+      if (answers.length < 3) {
+        result.textContent = "❗ يرجى الإجابة على جميع الأسئلة.";
+        result.style.color = "red";
+        return;
+      }
+
+      if (score === 3) {
+        result.textContent = "🌟 ممتاز! أنت تعرف كل أساسيات الوقاية!";
+        result.style.color = "green";
+      } else if (score === 2) {
+        result.textContent = "🙂 جيد جدًا! حاول مراجعة المعلومات قليلًا.";
+        result.style.color = "#0288d1";
+      } else {
+        result.textContent = "😔 تحتاج إلى المراجعة أكثر حول الوقاية من الأمراض.";
+        result.style.color = "orange";
+      }
+    }
+
+    function goBack() {
+      window.location.href = "sante1.html";
+    }
+  </script>
+
+</body>
+</html>

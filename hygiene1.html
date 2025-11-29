@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>النظافة - الجانب الصحي</title>
+
+  <style>
+    body {
+      font-family: "Cairo", sans-serif;
+      margin: 0;
+      background: linear-gradient(to bottom right, #e0f7fa, #ffffff);
+      color: #333;
+      text-align: center;
+    }
+
+    header {
+      background-color: #26c6da;
+      color: white;
+      padding: 1.5rem;
+      font-size: 1.8rem;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .content {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    h2 {
+      color: #00838f;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      text-align: justify;
+    }
+
+    /* Quiz */
+    .quiz {
+      background: #ffffff;
+      margin-top: 40px;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .quiz h3 {
+      color: #00796b;
+    }
+
+    .quiz button {
+      background-color: #26a69a;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      margin: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s;
+    }
+
+    .quiz button:hover {
+      background-color: #00796b;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      color: #004d40;
+      font-weight: bold;
+    }
+
+    .back-btn {
+      background: #00796b;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 10px 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 30px 0;
+      transition: background 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #004d40;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    🧼 النظافة - صحة الأطفال من 0 إلى 3 سنوات
+  </header>
+
+  <div class="content">
+    <h2>🌿 أهمية النظافة في السنوات الأولى</h2>
+    <p>
+      النظافة اليومية ضرورية لحماية الطفل من الأمراض وتعزيز نموه الصحي. يجب غسل اليدين بانتظام،
+      وتنظيف أدوات الطفل، والحفاظ على بيئة نظيفة. كما أن نظافة الفم والجلد تساهم في تعزيز المناعة.
+    </p>
+
+    <div class="gallery">
+      <img src="images/bebe_hygiene1.jpg" alt="غسل يدين الطفل">
+      <img src="images/bain_bebe.jpg" alt="حمام الطفل">
+      <img src="images/lavage_mains.png" alt="طفل ينظف نفسه">
+    </div>
+
+    <div class="quiz">
+      <h3>🧠 اختبار سريع عن النظافة</h3>
+
+      <div id="question-container"></div>
+      <div class="result" id="result"></div>
+    </div>
+
+    <button class="back-btn" onclick="goBack()">⬅️ رجوع إلى الجانب الصحي</button>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "🖐️ متى يجب غسل يدي الطفل؟",
+        answers: ["قبل الأكل فقط", "قبل وبعد الأكل وبعد اللعب", "مرة واحدة في اليوم"],
+        correct: 1
+      },
+      {
+        question: "🧴 ما هو أفضل صابون للأطفال؟",
+        answers: ["صابون عادي للبالغين", "صابون مخصص للأطفال", "بدون صابون إطلاقًا"],
+        correct: 1
+      },
+      {
+        question: "🪥 كم مرة يجب تنظيف فم الطفل يوميًا؟",
+        answers: ["مرة واحدة", "مرتين", "عند ظهور الأسنان فقط"],
+        correct: 1
+      }
+    ];
+
+    let currentQuestion = 0;
+    const questionContainer = document.getElementById("question-container");
+    const resultDiv = document.getElementById("result");
+
+    function showQuestion() {
+      const q = questions[currentQuestion];
+      questionContainer.innerHTML = `
+        <h4>${q.question}</h4>
+        ${q.answers.map((a, i) => 
+          `<button onclick="checkAnswer(${i})">${a}</button>`
+        ).join('')}
+      `;
+      resultDiv.textContent = "";
+    }
+
+    function checkAnswer(i) {
+      const q = questions[currentQuestion];
+      if (i === q.correct) {
+        resultDiv.textContent = "✅ إجابة صحيحة! أحسنت 👏";
+        resultDiv.style.color = "green";
+      } else {
+        resultDiv.textContent = "❌ إجابة غير صحيحة، حاول مرة أخرى!";
+        resultDiv.style.color = "red";
+      }
+
+      setTimeout(() => {
+        currentQuestion++;
+        if (currentQuestion < questions.length) {
+          showQuestion();
+        } else {
+          questionContainer.innerHTML = "🎉 لقد أكملت الاختبار!";
+          resultDiv.textContent = "";
+        }
+      }, 1500);
+    }
+
+    function goBack() {
+      window.location.href = "sante.html";
+    }
+
+    // Démarre le quiz
+    showQuestion();
+  </script>
+
+</body>
+</html>

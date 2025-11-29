@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الجانب الصحي للأطفال</title>
+  <style>
+    body {
+      font-family: "Cairo", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom right, #a8e6cf, #dcedc1, #ffd3b6);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #064663;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #05668D;
+      margin-bottom: 20px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    p {
+      font-size: 1.2rem;
+      width: 80%;
+      max-width: 500px;
+      color: #0b4f6c;
+      margin-bottom: 40px;
+      line-height: 1.8;
+    }
+
+    .start-btn {
+      background-color: #FF9F1C;
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.5rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .start-btn:hover {
+      background-color: #ffbf69;
+      transform: scale(1.1);
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* عناصر الزخرفة */
+    .cloud {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: moveClouds 30s linear infinite;
+    }
+
+    .cloud:nth-child(1) { width: 100px; height: 60px; top: 50px; left: -150px; animation-delay: 0s; }
+    .cloud:nth-child(2) { width: 150px; height: 80px; top: 120px; left: -200px; animation-delay: 5s; }
+
+    @keyframes moveClouds {
+      from { transform: translateX(0); }
+      to { transform: translateX(120vw); }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="cloud"></div>
+  <div class="cloud"></div>
+
+  <h1>🌟 مرحبًا بك في عالم الصحة والسعادة 🌟</h1>
+  <p>
+    في هذه الرحلة الجميلة، سنتعلم معًا كيف نحافظ على صحتنا وسلامتنا
+    من خلال اللعب والتعلم. اضغطي على الزر لتبدأ مغامرتك الممتعة!
+  </p>
+  <button class="start-btn" onclick="startJourney()">هيا نبدأ 🚀</button>
+
+  <script>
+    function startJourney() {
+      window.location.href = "lumiere_d_enfance.html";
+    }
+  </script>
+</body>
+</html>
